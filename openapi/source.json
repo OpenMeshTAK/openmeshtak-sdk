@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/OpenMeshTAK/openmeshtak",
-  "tag": "v0.4.0",
+  "tag": "v0.4.2",
   "path": "openapi/openapi.json",
-  "sha256": "1b17b5581d22003b109de3ea67c27aa919716c646f6f7c4ea5a152a7aced9284"
+  "sha256": "d31b85fdf3c768c8147f14a397a24539c0697f66e1b5ae5fda382df9e9930802"
 }
