@@ -116,11 +116,25 @@ jobs:
       contents: write
 
     steps:
+      # The release notes need the history since the previous tag.
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
       - name: Download verified release artifact
         uses: actions/download-artifact@v8
         with:
           name: openmeshtak-sdk-${{ needs.verify.outputs.version }}
           path: release
+
+      - name: Collect the changes
+        uses: orhun/git-cliff-action@v4
+        with:
+          config: cliff.toml
+          args: --current --strip all
+        env:
+          OUTPUT: notes.md
 
       - name: Create GitHub release
         env:
@@ -131,6 +145,7 @@ jobs:
         run: |
           prerelease_flag=""
           if [ "$PRERELEASE" = "true" ]; then prerelease_flag="--prerelease"; fi
+          grep . notes.md > /dev/null || echo "No changes." > notes.md
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-            --title "OpenMeshTak SDK $VERSION" --generate-notes --verify-tag $prerelease_flag \
+            --title "OpenMeshTak SDK $VERSION" --notes-file notes.md --verify-tag $prerelease_flag \
             release/*
